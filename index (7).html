@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lancher</title>
+
+    <style>
+        /* ===== POLICE PERSO ===== */
+        @font-face {
+            font-family: 'ChineseRocks';
+            src: url('chinese rocks rg.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background: #000 url('background2 2.png') center center / cover no-repeat fixed;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* Voile sombre par-dessus le fond */
+        .overlay {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px;
+        }
+
+        /* ===== BARRE DU HAUT ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .logo-center {
+            width: 206px;
+            height: 206px;
+            object-fit: contain;
+        }
+
+        /* ===== CENTRE ===== */
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            text-align: center;
+            gap: 40px; /* spacing entre le titre, joueurs, bouton */
+        }
+
+        .title-main {
+            font-family: 'ChineseRocks', Arial, sans-serif;
+            font-size: 64px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(0,0,0,0.9);
+        }
+
+        .player-count {
+            font-family: 'ChineseRocks', Arial, sans-serif;
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.9);
+        }
+
+        /* ===== BOUTONS TOP (avec ton image) ===== */
+        .btn-base {
+            background-image: url('next 1.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-family: 'ChineseRocks', Arial, sans-serif;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease, filter 0.1s ease;
+            background-color: transparent;
+        }
+
+        .btn-base:hover {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        .btn-base:active {
+            transform: scale(0.97);
+            filter: brightness(0.95);
+        }
+
+        .btn-small {
+            width: 200px;
+            height: 60px;
+            font-size: 22px;
+        }
+
+        /* ===== BOUTON IMAGE SE CONNECTER ===== */
+        .btn-connect-img {
+            width: 260px;   /* image 499x499 affichée plus petite */
+            height: 260px;
+            cursor: pointer;
+            object-fit: contain;
+            transition: transform 0.1s ease, filter 0.1s ease;
+            display: block;
+        }
+
+        .btn-connect-img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .btn-connect-img:active {
+            transform: scale(0.97);
+            filter: brightness(0.95);
+        }
+
+        /* ===== STATUT SERVEUR EN BAS À DROITE ===== */
+        .server-status {
+            position: absolute;
+            right: 30px;
+            bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'ChineseRocks', Arial, sans-serif;
+            font-size: 24px;
+            text-shadow: 0 0 8px rgba(0,0,0,0.8);
+        }
+
+        .server-status-label {
+            opacity: 0.9;
+        }
+
+        .server-status-text {
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #777;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        .status-online {
+            background: #24ff4b;
+            box-shadow: 0 0 12px rgba(36,255,75,0.9);
+        }
+        .status-offline {
+            background: #ff2b2b;
+            box-shadow: 0 0 12px rgba(255,43,43,0.9);
+        }
+        .status-unknown {
+            background: #777;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .footer-text {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 900px) {
+            .overlay {
+                padding: 15px;
+            }
+            .top-bar {
+                flex-direction: column;
+            }
+            .top-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .logo-center {
+                width: 160px;
+                height: 160px;
+            }
+            .title-main {
+                font-size: 40px;
+            }
+            .btn-small {
+                width: 160px;
+                height: 54px;
+            }
+            .btn-connect-img {
+                width: 220px;
+                height: 220px;
+            }
+            .server-status {
+                right: 15px;
+                bottom: 10px;
+                font-size: 18px;
+            }
+            .player-count {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay">
+        <!-- BARRE DU HAUT : 2 boutons à gauche, logo au centre, 2 boutons à droite -->
+        <div class="top-bar">
+            <div class="top-buttons">
+                <!-- ADDONS = COLLECTION STEAM -->
+                <button class="btn-base btn-small" onclick="window.open('https://steamcommunity.com/sharedfiles/filedetails/?id=3400525351', '_blank')">
+                    ADDONS
+                </button>
+                <!-- TWITTER -->
+                <button class="btn-base btn-small" onclick="window.open('https://twitter.com', '_blank')">
+                    TWITTER
+                </button>
+            </div>
+
+            <img src="123asdasasdg-removebg-preview 2.png" class="logo-center" alt="Logo">
+
+            <div class="top-buttons">
+                <!-- REGLEMENT = GOOGLE SHEET -->
+                <button class="btn-base btn-small" onclick="window.open('https://docs.google.com/spreadsheets/d/1s_XtEyTwXEvn1wHHdAClD4ZrNM3y0JWJNMvh5ss4zd0/edit?gid=517117555#gid=517117555', '_blank')">
+                    RÈGLEMENT
+                </button>
+                <!-- DISCORD = INVITE -->
+                <button class="btn-base btn-small" onclick="window.open('https://discord.gg/adXahnPJ2S', '_blank')">
+                    DISCORD
+                </button>
+            </div>
+        </div>
+
+        <!-- CENTRE : TITRE + JOUEURS + TON IMAGE EN BOUTON -->
+        <div class="center">
+            <div class="title-main">Ntm Clody</div>
+
+            <!-- JOUEURS EN LIGNE (juste au-dessus du bouton) -->
+            <div id="playerCount" class="player-count">
+                Joueurs en ligne : --
+            </div>
+
+            <!-- CLIC SUR L'IMAGE = connexion directe au serveur GMod -->
+            <img src="next 1.png"
+                 alt="Se connecter"
+                 class="btn-connect-img"
+                 onclick="window.location.href='steam://connect/45.62.160.95:27068'">
+        </div>
+
+        <!-- BAS DE PAGE -->
+        <div class="footer-text">
+            IP serveur : 45.62.160.95:27068
+        </div>
+
+        <!-- STATUT SERVEUR BAS DROITE -->
+        <div class="server-status">
+            <div class="server-status-label">Serveur&nbsp;:</div>
+            <div id="serverStatusText" class="server-status-text">INCONNU</div>
+            <div id="serverStatusDot" class="status-dot status-unknown"></div>
+        </div>
+    </div>
+
+    <script>
+        const statusText = document.getElementById('serverStatusText');
+        const statusDot = document.getElementById('serverStatusDot');
+        const playerCountEl = document.getElementById('playerCount');
+
+        const BM_URL = 'https://api.battlemetrics.com/servers/35744508';
+
+        async function updateServerInfo() {
+            try {
+                const res = await fetch(BM_URL, {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                const json = await res.json();
+                const attr = json && json.data && json.data.attributes ? json.data.attributes : {};
+
+                // Status (online/offline)
+                const statusStr = (attr.status || '').toLowerCase();
+                if (statusStr === 'online') {
+                    statusText.textContent = 'OUVERT';
+                    statusDot.className = 'status-dot status-online';
+                } else if (statusStr === 'offline') {
+                    statusText.textContent = 'FERMÉ';
+                    statusDot.className = 'status-dot status-offline';
+                } else {
+                    statusText.textContent = 'INCONNU';
+                    statusDot.className = 'status-dot status-unknown';
+                }
+
+                // Joueurs
+                const players = typeof attr.players === 'number' ? attr.players : null;
+                const maxPlayers = typeof attr.maxPlayers === 'number' ? attr.maxPlayers : null;
+
+                if (players !== null) {
+                    if (maxPlayers !== null && maxPlayers > 0) {
+                        playerCountEl.textContent = 'Joueurs en ligne : ' + players + ' / ' + maxPlayers;
+                    } else {
+                        playerCountEl.textContent = 'Joueurs en ligne : ' + players;
+                    }
+                } else {
+                    playerCountEl.textContent = 'Joueurs en ligne : --';
+                }
+            } catch (err) {
+                statusText.textContent = 'INCONNU';
+                statusDot.className = 'status-dot status-unknown';
+                playerCountEl.textContent = 'Joueurs en ligne : --';
+                console.error('Erreur BattleMetrics:', err);
+            }
+        }
+
+        // Premier call + refresh toutes les 30s
+        updateServerInfo();
+        setInterval(updateServerInfo, 30000);
+    </script>
+</body>
+</html>
